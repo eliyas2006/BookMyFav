@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="55%" stop-color="#0b1730"/>
+      <stop offset="100%" stop-color="#0f2347"/>
+    </linearGradient>
+    <radialGradient id="floodLeft" cx="0.2" cy="0.12" r="0.55">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#1d4ed8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floodRight" cx="0.8" cy="0.12" r="0.55">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#ea580c" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="courtSurface" x1="640" y1="310" x2="640" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="innerCourt" x1="640" y1="335" x2="640" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <radialGradient id="ballGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#bef264" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#a3e635" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#65a30d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Night Stadium Backdrop -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#floodLeft)"/>
+  <rect width="1280" height="720" fill="url(#floodRight)"/>
+
+  <!-- Stadium Bowl Tiers -->
+  <path d="M0 320 Q640 210 1280 320 L1280 420 L0 420 Z" fill="#091124"/>
+  <path d="M0 345 Q640 245 1280 345" stroke="#1e293b" stroke-width="2" fill="none"/>
+  <path d="M0 375 Q640 285 1280 375" stroke="#1e293b" stroke-width="2" fill="none"/>
+
+  <!-- Stadium Floodlight Towers -->
+  <g opacity="0.9">
+    <rect x="190" y="55" width="90" height="22" rx="6" fill="#e0f2fe"/>
+    <rect x="1000" y="55" width="90" height="22" rx="6" fill="#ffedd5"/>
+    <polygon points="235,77 40,360 440,360" fill="#38bdf8" opacity="0.06"/>
+    <polygon points="1045,77 840,360 1240,360" fill="#fb923c" opacity="0.06"/>
+  </g>
+
+  <!-- Outer Blue Hard Court -->
+  <polygon points="140,360 1140,360 1280,720 0,720" fill="url(#courtSurface)"/>
+
+  <!-- Inner Championship Court -->
+  <polygon points="310,382 970,382 1170,695 110,695" fill="url(#innerCourt)" stroke="#e2e8f0" stroke-width="4"/>
+
+  <!-- Singles Sidelines -->
+  <line x1="385" y1="382" x2="235" y2="695" stroke="#e2e8f0" stroke-width="3" opacity="0.9"/>
+  <line x1="895" y1="382" x2="1045" y2="695" stroke="#e2e8f0" stroke-width="3" opacity="0.9"/>
+
+  <!-- Service Lines & Center Service Line -->
+  <line x1="335" y1="455" x2="945" y2="455" stroke="#e2e8f0" stroke-width="3" opacity="0.85"/>
+  <line x1="255" y1="595" x2="1025" y2="595" stroke="#e2e8f0" stroke-width="3" opacity="0.85"/>
+  <line x1="640" y1="455" x2="640" y2="595" stroke="#e2e8f0" stroke-width="3" opacity="0.85"/>
+
+  <!-- Center Net -->
+  <rect x="260" y="486" width="760" height="36" fill="#0f172a" fill-opacity="0.72"/>
+  <line x1="260" y1="486" x2="1020" y2="486" stroke="#f8fafc" stroke-width="5"/>
+  <rect x="255" y="482" width="10" height="44" rx="2" fill="#94a3b8"/>
+  <rect x="1015" y="482" width="10" height="44" rx="2" fill="#94a3b8"/>
+
+  <!-- Motion Trail & Tennis Ball -->
+  <path d="M430 430 Q620 295 835 390" stroke="#bef264" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="842" cy="392" r="34" fill="url(#ballGlow)" opacity="0.45"/>
+  <circle cx="842" cy="392" r="15" fill="#bef264" stroke="#ecfccb" stroke-width="2"/>
+</svg>
