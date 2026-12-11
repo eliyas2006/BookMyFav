@@ -39,7 +39,7 @@ function parseCorsOrigins(rawOrigin) {
 
   const origins = value
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   if (origins.length === 0 || origins.includes('*')) {

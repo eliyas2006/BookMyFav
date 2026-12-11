@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, Eye, EyeOff, Lock, Mail, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { getApiErrorMessage } from '../../api/client';
 import { useAuth } from '../../context/authContextValue';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,9 +62,7 @@ export default function AdminLoginPage() {
       }
       navigate(redirectTarget, { replace: true });
     } catch (err) {
-      setServerError(
-        err?.response?.data?.message || 'Unable to sign in. Please verify your credentials.'
-      );
+      setServerError(getApiErrorMessage(err, 'Unable to sign in. Please verify your credentials.'));
     } finally {
       setIsSubmitting(false);
     }

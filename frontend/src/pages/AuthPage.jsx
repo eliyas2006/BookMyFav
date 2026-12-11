@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, Eye, EyeOff, Lock, Mail, Ticket, User } from 'lucide-react';
+import { getApiErrorMessage } from '../api/client';
 import { useAuth } from '../context/authContextValue';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -85,10 +86,7 @@ export default function AuthPage() {
       }
       navigate(redirectTarget, { replace: true });
     } catch (err) {
-      const apiMessage =
-        err?.response?.data?.message ||
-        'Unable to complete request. Please check your connection and try again.';
-      setServerError(apiMessage);
+      setServerError(getApiErrorMessage(err, 'Unable to complete authentication request.'));
     } finally {
       setIsSubmitting(false);
     }

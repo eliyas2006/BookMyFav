@@ -3,8 +3,48 @@ import axios from 'axios';
 export const TOKEN_STORAGE_KEY = 'bookmyfav_auth_token_v1';
 export const USER_STORAGE_KEY = 'bookmyfav_auth_user_v1';
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api';
+function resolveApiBaseUrl(rawUrl) {
+  const value = (rawUrl || 'http://localhost:3000/api').trim().replace(/\/+$/, '');
+  if (!value) return 'http://localhost:3000/api';
+  if (value === '/api' || value.endsWith('/api')) return value;
+  return `${value}/api`;
+}
+
+const API_BASE_URL = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
+
+export function getApiErrorMessage(err, fallback = 'An unexpected error occurred.') {
+  if (err?.code === 'ECONNABORTED') {
+    return 'Request timed out. The backend server may be waking up—please try again in a few seconds.';
+  }
+
+  if (!err?.response) {
+    return 'Network or CORS error: Unable to reach the backend server. Please verify your connection and backend CORS configuration.';
+  }
+
+  const status = err.response.status;
+  const serverMessage = err.response.data?.message;
+
+  if (status === 400) {
+    return serverMessage || 'Invalid request data. Please check your input fields.';
+  }
+  if (status === 401) {
+    return serverMessage || 'Invalid email or password.';
+  }
+  if (status === 403) {
+    return serverMessage || 'Access denied or origin not permitted by CORS.';
+  }
+  if (status === 409) {
+    return serverMessage || 'Conflict with existing record.';
+  }
+  if (status === 502 || status === 503 || status === 504) {
+    return 'Backend service is temporarily unavailable. Please try again shortly.';
+  }
+  if (status >= 500) {
+    return 'Internal server error occurred. Please try again later.';
+  }
+
+  return serverMessage || fallback;
+}
 
 let unauthorizedHandler = null;
 
@@ -52,7 +92,7 @@ const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 10000,
+  timeout: 45000,
 });
 
 apiClient.interceptors.request.use((config) => {
